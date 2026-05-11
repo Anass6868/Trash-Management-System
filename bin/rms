@@ -1,0 +1,22 @@
+#!/bin/bash
+
+TRASH="$HOME/.my_trash"
+FILES="$TRASH/files"
+LOG="$TRASH/.metadata.log"
+
+mkdir -p "$FILES"
+touch "$LOG"
+
+for f in "$@"; do
+  [ -e "$f" ] || continue
+
+  name=$(basename "$f")
+  path=$(realpath "$f")
+  date=$(date +"%Y%m%d_%H%M%S")
+
+  newname="${name}_${date}"
+
+  mv "$f" "$FILES/$newname"
+
+  echo "$newname | $path | $(date)" >> "$LOG"
+done
